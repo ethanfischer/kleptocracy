@@ -463,10 +463,129 @@ a:active {
    DC.JS CHART OVERRIDES
    ======================================== */
 
-#chart-publication, 
-#chart-mediaOutletType, 
-#chart-bias, 
+#chart-publication,
+#chart-mediaOutletType,
+#chart-bias,
 #chart-authors {
     font-weight: 500;
     font-size: 16px;
+}
+
+/* ========================================
+   MOBILE / NARROW VIEWPORT
+   Stack everything vertically and let the
+   page itself scroll instead of trapping
+   scroll inside individual panels.
+   ======================================== */
+
+@media (max-width: 768px) {
+    html, body {
+        overflow: visible;
+        height: auto;
+    }
+
+    #app-container {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        width: 100%;
+        overflow: visible;
+    }
+
+    #app-header {
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 12px 16px;
+    }
+
+    #title h1 {
+        font-size: 24px;
+    }
+
+    #title .source-from {
+        margin-top: 4px;
+    }
+
+    #title .source-link {
+        font-size: 14px;
+    }
+
+    #updated-date {
+        align-self: flex-start;
+        padding-top: 0;
+    }
+
+    #results-zone {
+        order: 1;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+    }
+
+    #search-section {
+        padding: 0 16px 12px 16px;
+    }
+
+    #story-header {
+        padding: var(--gap-sm) var(--gap-md);
+    }
+
+    #filters {
+        padding: 0 var(--gap-md);
+    }
+
+    #results-content {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+    }
+
+    #filter-sidebar {
+        width: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        overflow-y: visible;
+    }
+
+    #story-column {
+        height: auto;
+        overflow: visible;
+    }
+
+    #chart-list {
+        height: auto;
+        overflow-y: visible;
+        padding: var(--gap-md);
+    }
+
+    #filter-zone {
+        order: 2;
+        display: flex;
+        flex-direction: column;
+        grid-template-areas: none;
+        grid-template-rows: none;
+        grid-template-columns: none;
+        gap: var(--gap-md);
+        height: auto;
+        overflow: visible;
+        padding: var(--gap-md);
+        border-top: 1px solid var(--border-color);
+    }
+
+    #filter-zone-title {
+        margin-bottom: 0;
+    }
+
+    #filter-col-publication,
+    #filter-col-author {
+        max-height: 320px;
+        overflow: hidden;
+    }
+
+    #filter-col-stacked {
+        overflow: visible;
+    }
 }
