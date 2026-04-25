@@ -463,10 +463,139 @@ a:active {
    DC.JS CHART OVERRIDES
    ======================================== */
 
-#chart-publication, 
-#chart-mediaOutletType, 
-#chart-bias, 
+#chart-publication,
+#chart-mediaOutletType,
+#chart-bias,
 #chart-authors {
     font-weight: 500;
     font-size: 16px;
+}
+
+/* ========================================
+   RESPONSIVE - Tablet and Mobile
+   Below 900px the fixed-width filter columns
+   no longer fit; switch to a stacked layout
+   that uses page scroll instead of locking
+   the viewport.
+   ======================================== */
+
+@media (max-width: 900px) {
+    html, body {
+        overflow: auto;
+        height: auto;
+    }
+
+    #app-container {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    #app-header {
+        flex-wrap: wrap;
+        padding: 12px var(--gap-md);
+        gap: 6px 12px;
+        height: auto;
+        min-height: 0;
+    }
+
+    #title h1 {
+        font-size: 26px;
+    }
+
+    #title .source-from {
+        margin-top: 4px;
+    }
+
+    #updated-date {
+        padding-top: 0;
+        align-self: flex-end;
+    }
+
+    #results-zone {
+        order: 1;
+        height: auto;
+        overflow: visible;
+        margin: 0;
+    }
+
+    #search-section {
+        padding: 12px var(--gap-md);
+    }
+
+    #search-examples {
+        flex-wrap: wrap;
+        white-space: normal;
+        row-gap: 4px;
+    }
+
+    #example-links {
+        white-space: normal;
+    }
+
+    #filters {
+        max-height: none;
+        padding: 0 var(--gap-md);
+    }
+
+    #results-content {
+        flex-direction: column;
+        overflow: visible;
+    }
+
+    #filter-sidebar {
+        width: 100%;
+        max-height: 240px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    #story-column {
+        overflow: visible;
+    }
+
+    #chart-list {
+        overflow: visible;
+        padding: var(--gap-md);
+    }
+
+    #filter-zone {
+        order: 2;
+        height: auto;
+        overflow: visible;
+        grid-template-areas:
+            "zone-title"
+            "publication"
+            "author"
+            "stacked";
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto;
+        border-top: 1px solid var(--border-color);
+    }
+
+    #filter-col-publication,
+    #filter-col-author,
+    #filter-col-stacked {
+        overflow: visible;
+        min-height: 0;
+    }
+
+    #chart-publication,
+    #chart-authors {
+        height: auto;
+        overflow: visible;
+    }
+
+    /* Cap the scrollable lists so each filter is reachable
+       without one of them dominating the screen. */
+    .chart-scroll {
+        max-height: 280px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #story-header {
+        padding: var(--gap-sm) var(--gap-md);
+    }
 }
